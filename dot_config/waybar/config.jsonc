@@ -93,6 +93,7 @@
     "group/workspaces": {
         "orientation": "horizontal",
         "modules": [
+            "custom/special",
             "custom/ws#1",
             "custom/ws#2",
             "custom/ws#3",
@@ -102,6 +103,14 @@
             "custom/ws#7",
             "custom/ws#8"
         ]
+    },
+    /* Toggles the special:magic scratchpad (SUPER+S), see scripts/special.sh */
+    "custom/special": {
+        "exec": "~/.config/waybar/scripts/special.sh",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"magic\")'"
     },
     "custom/ws#1": {
         "exec": "~/.config/waybar/scripts/workspace.sh 1",

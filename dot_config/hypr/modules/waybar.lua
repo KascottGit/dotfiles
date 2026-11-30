@@ -50,7 +50,8 @@ hl.window_rule({
   move    = "38 78",
 })
 
--- The custom workspace buttons only redraw when told to
+-- The custom workspace buttons only redraw when told to (window events keep
+-- the scratchpad button's window count current)
 local function refreshWorkspaces()
   hl.exec_cmd("pkill -RTMIN+8 waybar")
 end
@@ -60,6 +61,10 @@ for _, event in ipairs({
   "workspace.created",
   "workspace.removed",
   "workspace.move_to_monitor",
+  "workspace.special_active",
+  "window.move_to_workspace",
+  "window.open",
+  "window.close",
   "monitor.focused",
 }) do
   hl.on(event, refreshWorkspaces)
