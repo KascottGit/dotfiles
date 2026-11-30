@@ -9,10 +9,10 @@ code = [
     { run = 'code %s', orphan = true, desc = "VS Code" }
 ]
 blender = [
-    { run = 'blender %s1', orphan = true, desc = "Blender" }
+    { run = 'blenderlauncher launch -f %s1', orphan = true, desc = "Blender (Launcher)" }
 ]
 blender-import = [
-    { run = 'blender --python "$HOME/.config/yazi/scripts/blender_import.py" -- %s', orphan = true, desc = "Import into Blender" }
+    { run = 'blenderlauncher launch -- --python "$HOME/.config/yazi/scripts/blender_import.py" -- %s', orphan = true, desc = "Import into Blender (Launcher)" }
 ]
 krita = [
     { run = 'krita %s', orphan = true, desc = "Krita" }
