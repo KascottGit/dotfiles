@@ -30,21 +30,18 @@
         "format": "",
         "format-connected": "  {device_alias} ",
         "format-connected-battery": "  {device_alias} {device_battery_percentage}% ",
-        "tooltip-format": "",
-        "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}",
-        "tooltip-format-enumerate-connected-battery": "{device_alias} {device_battery_percentage}%",
+        "tooltip": false,
         "on-click": "~/.config/waybar/scripts/popup.sh bluetui bluetui"
     },
     "clock": {
-        "format": " {:%H:%M}",
+        "format": "  {:%H:%M} ",
         "interval": 1,
-        "tooltip-format": "{:%Y-%m-%d}",
+        "tooltip-format": " {:%Y-%m-%d} ",
         "on-click": "~/.config/waybar/scripts/popup.sh calendar ~/.config/waybar/scripts/calendar.sh"
     },
     "power-profiles-daemon": {
         "format": "{icon}",
-        "tooltip-format": "{profile}",
+        "tooltip-format": " {profile} ",
         "format-icons": {
             "performance": "",
             "balanced": "",
@@ -62,15 +59,15 @@
                 ""
             ]
         },
-        "tooltip-format": "{volume}%",
+        "tooltip-format": " {volume}% ",
         "on-click": "~/.config/waybar/scripts/popup.sh pulsemixer pulsemixer"
     },
     "network": {
         "format": "{icon}",
-        "tooltip-format": "{ifname}",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-        "tooltip-format-ethernet": "{ifname}",
-        "tooltip-format-disconnected": "Disconnected",
+        "tooltip-format": " {ifname} ",
+        "tooltip-format-wifi": " {essid} ({signalStrength}%) ",
+        "tooltip-format-ethernet": " {ifname} ",
+        "tooltip-format-disconnected": " Disconnected ",
         "max-length": 50,
         "format-icons": {
             "wifi": [
@@ -188,7 +185,8 @@
             "on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
             "on-charging-100": "notify-send -u normal 'Battery Full!'"
         },
-        "format": "{icon} {capacity}%",
+        "tooltip-format": " {} ",
+        "format": " {icon} {capacity}% ",
         "format-icons": {
             "default": [
                 "󰂎",
@@ -246,7 +244,7 @@
     },
     /* [TR] Medya Oynatıcı Kontrolü / [EN] Media Player Control */
     "custom/media": {
-        "format": " {}",
+        "format": "  {} ",
         "max-length": 30,
         "interval": 1,
         "exec": "playerctl metadata --format '{{ artist }} - {{ title }}'",
@@ -254,6 +252,6 @@
         "on-click-middle": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous",
-        "tooltip-format": "{}"
+        "tooltip": false
     }
 }

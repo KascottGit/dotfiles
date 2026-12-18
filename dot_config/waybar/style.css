@@ -22,7 +22,10 @@ window#waybar {
 #custom-power,
 #pulseaudio,
 #network,
-#bluetooth
+#bluetooth,
+#clock,
+#custom-media,
+#battery
  {
     background-color: @bg0;
     color: @txt0;
@@ -43,10 +46,7 @@ window#waybar {
 
 }
 
-#custom-ws.active {
-    background-color: @col3;
-}
-
+#custom-ws.active,
 #custom-special.active {
     background-color: @col3;
 }
@@ -58,22 +58,6 @@ window#waybar {
 #bluetooth:hover,
 #power-profiles-daemon:hover {
     background-color: @col3;
-}
-
-#clock,
-#custom-media,
-#battery {
-    background-color: @bg0;
-
-    min-width: 20px;
-    min-height: 20px;
-    border-radius: 12px;
-    margin: 16px 5px 0px 3px;
-    padding: 0px 16px;
-
-    border: 2px solid @txt0;
-
-    transition: all 0.2s ease-in-out;
 }
 
 #custom-ws:hover,
@@ -108,6 +92,6 @@ tooltip {
 tooltip label {
     color: @txt0;
     min-height: 20px;
-    margin: -4px;
-    padding: 0 16px;
+    margin: -4px 0;
+    padding: 0 0;
 }
